@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Galerie - Kindergruppe Prestige 2{% endblock %}
+{% block content %}
+<div class="content-card">
+    <h2>Unsere Galerie</h2>
+    <p>Ein kleiner Einblick in unseren bunten Alltag und die Aktivitäten unserer Kinder.</p>
+    
+    <div class="gallery-grid">
+        {% if images %}
+            {% for img in images %}
+                <div class="gallery-item" style="background-image: linear-gradient(to top, rgba(0,0,0,0.3), transparent), url('{{ url_for('static', filename='images/' + img) }}');">
+                    <span>{{ img }}</span>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>Noch keine Bilder in der Galerie vorhanden. (Laden Sie Bilder über <a href="/admin">/admin</a> hoch)</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

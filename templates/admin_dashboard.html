@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard - Kindergruppe Prestige 2{% endblock %}
+{% block content %}
+<div class="content-card">
+    <h2>Admin Dashboard</h2>
+    <p>Willkommen im Administrationsbereich. Hier verwalten Sie Bilder und eingegangene Nachrichten.</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert {{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <!-- Sekcija za upload slika -->
+    <div style="background: #f8fafc; padding: 25px; border-radius: 12px; margin-bottom: 35px; border: 1px solid #e2e8f0;">
+        <h3 style="margin-top: 0;">Neues Bild hochladen</h3>
+        <form method="POST" enctype="multipart/form-data">
+            <div class="form-group">
+                <label for="file">Bild auswählen (PNG, JPG):</label>
+                <input type="file" id="file" name="file" required>
+            </div>
+            <button type="submit" class="btn">Bild hochladen</button>
+        </form>
+    </div>
+
+    <!-- Sekcija za prikaz poruka -->
+    <div style="background: #f8fafc; padding: 25px; border-radius: 12px; border: 1px solid #e2e8f0;">
+        <h3 style="margin-top: 0;">Eingegangene Nachrichten von Eltern</h3>
+        
+        {% if messages %}
+            <div style="display: flex; flex-direction: column; gap: 20px; margin-top: 20px;">
+                {% for msg in messages %}
+                    <div style="background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); border-left: 4px solid #4f46e5;">
+                        <p style="margin: 0 0 8px 0;"><strong>Name:</strong> {{ msg.name }}</p>
+                        <p style="margin: 0 0 8px 0;"><strong>E-Mail:</strong> <a href="mailto:{{ msg.email }}">{{ msg.email }}</a></p>
+                        <p style="margin: 0 0 8px 0;"><strong>Telefon:</strong> <a href="tel:{{ msg.phone }}">{{ msg.phone if msg.phone else 'Nicht angegeben' }}</a></p>
+                        <p style="margin: 0 0 5px 0;"><strong>Nachricht:</strong></p>
+                        <p style="margin: 0; background: #f1f5f9; padding: 12px; border-radius: 6px; white-space: pre-line;">{{ msg.message }}</p>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p style="color: #64748b; margin-top: 15px;">Noch keine neuen Nachrichten vorhanden.</p>
+        {% endif %}
+    </div>
+
+    <div style="margin-top: 35px;">
+        <a href="{{ url_for('admin_logout') }}" class="btn" style="background: #e53e3e;">Abmelden</a>
+    </div>
+</div>
+{% endblock %}

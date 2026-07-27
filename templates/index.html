@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Startseite - Kindergruppe Prestige 2{% endblock %}
+{% block content %}
+<section class="hero">
+    <div class="hero-content">
+        <h2>Herzlich Willkommen in der Kindergruppe Prestige 2</h2>
+        <p>Ein sicherer, liebevoller und anregender Ort für die Entwicklung Ihres Kindes im Herzen von Wien.</p>
+        <a href="{{ url_for('contact') }}" class="btn">Jetzt Kontakt aufnehmen</a>
+    </div>
+</section>
+
+<section class="info-box">
+    <h3>Unser Standort in 1170 Wien</h3>
+    <p>Sie finden uns in der <strong>Klopstockgasse 39, 1170 Wien</strong>.</p>
+    <p>Wir widmen uns mit viel Herzblut der individuellen Betreuung, frühkindlichen Bildung und spielerischen Förderung der Kleinsten.</p>
+</section>
+{% endblock %}
